@@ -31,7 +31,14 @@ def prepare(input_dir: Path, output_dir: Path, size: int, min_size: int):
     saved = 0
     for f in tqdm(files, desc="Processando imagens"):
         try:
-            img = Image.open(f).convert("RGB")
+            img = Image.open(f)
+            if img.mode in ("RGBA", "LA", "P"):
+                background = Image.new("RGB", img.size, (255, 255, 255))
+                alpha = img.convert("RGBA").split()[3]
+                background.paste(img.convert("RGBA"), mask=alpha)
+                img = background
+            else:
+                img = img.convert("RGB")
         except Exception as e:
             print(f"Erro ao abrir {f}: {e}")
             skipped += 1
@@ -59,8 +66,8 @@ def run_dataset_tool(output_dir: Path, dest_zip: Path, size: int):
     cmd = [
         str(python),
         str(stylegan3_dir / "dataset_tool.py"),
-        f"--source={output_dir}",
-        f"--dest={dest_zip}",
+        f"--source={output_dir.resolve()}",
+        f"--dest={dest_zip.resolve()}",
         f"--resolution={size}x{size}",
     ]
     print(f"\nRodando dataset_tool.py...")

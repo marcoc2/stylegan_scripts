@@ -19,7 +19,6 @@ DEFAULTS = {
     "mirror": 1,
     "snap": 50,
     "kimg": 15000,
-    "workers": 2,
 }
 
 PRETRAINED = {
@@ -45,11 +44,13 @@ if __name__ == "__main__":
 
     resume = PRETRAINED.get(args.resume, args.resume)
 
+    launcher = Path(__file__).parent / "_train_launcher.py"
     cmd = [
         str(VENV_SCRIPTS / "python.exe"),
+        str(launcher),
         str(STYLEGAN3_DIR / "train.py"),
-        f"--outdir={args.outdir}",
-        f"--data={args.data}",
+        f"--outdir={Path(args.outdir).resolve()}",
+        f"--data={Path(args.data).resolve()}",
         f"--cfg={args.cfg}",
         f"--gpus={args.gpus}",
         f"--batch={args.batch}",
@@ -60,7 +61,7 @@ if __name__ == "__main__":
         f"--snap={args.snap}",
         f"--kimg={args.kimg}",
         f"--metrics={args.metrics}",
-        f"--workers={DEFAULTS['workers']}",
+        f"--workers=1",
     ]
 
     print("Comando de treinamento:")
