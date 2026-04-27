@@ -1,9 +1,11 @@
 venv/
+venv-sg2/
 __pycache__/
 *.pyc
 *.pyd
 *.pkl
 training/runs/
+training/runs_sg2/
 training/logs/
 generation/frames/
 generation/videos/
