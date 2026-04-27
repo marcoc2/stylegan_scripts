@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+*.pyd
+*.pkl
+training/runs/
+training/logs/
+generation/frames/
+generation/videos/
+dataset/processed/
+dataset/processed_raw/
+.idea/
+.vscode/
