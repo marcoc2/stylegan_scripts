@@ -1,6 +1,7 @@
 """
 Lança o treinamento StyleGAN3. Wrapper sobre stylegan3/train.py com os defaults do projeto.
 """
+
 import argparse
 import subprocess
 import sys
@@ -17,21 +18,30 @@ DEFAULTS = {
     "batch_gpu": 4,
     "gamma": 8.2,
     "mirror": 1,
-    "snap": 50,
+    "snap": 10,
     "kimg": 15000,
 }
 
 PRETRAINED = {
     "afhq-512": "https://api.ngc.nvidia.com/v2/models/nvidia/research/stylegan3/versions/1/files/stylegan3-t-afhqv2-512x512.pkl",
     "ffhq-1024": "https://api.ngc.nvidia.com/v2/models/nvidia/research/stylegan3/versions/1/files/stylegan3-t-ffhq-1024x1024.pkl",
+    "ffhq512": "https://api.ngc.nvidia.com/v2/models/nvidia/research/stylegan2/versions/1/files/stylegan2-ffhq-512x512.pkl",
 }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Treina StyleGAN3")
     parser.add_argument("--data", required=True, help="Caminho para o .zip do dataset")
-    parser.add_argument("--outdir", default=str(PROJECT_ROOT / "training" / "runs"), help="Pasta de saída dos checkpoints")
-    parser.add_argument("--resume", default="afhq-512", help="Checkpoint de partida: 'afhq-512', 'ffhq-1024', ou caminho para .pkl")
+    parser.add_argument(
+        "--outdir",
+        default=str(PROJECT_ROOT / "training" / "runs"),
+        help="Pasta de saída dos checkpoints",
+    )
+    parser.add_argument(
+        "--resume",
+        default="afhq-512",
+        help="Checkpoint de partida: 'afhq-512', 'ffhq-1024', ou caminho para .pkl",
+    )
     parser.add_argument("--cfg", default=DEFAULTS["cfg"])
     parser.add_argument("--gpus", type=int, default=DEFAULTS["gpus"])
     parser.add_argument("--batch", type=int, default=DEFAULTS["batch"])
@@ -62,6 +72,7 @@ if __name__ == "__main__":
         f"--kimg={args.kimg}",
         f"--metrics={args.metrics}",
         f"--workers=1",
+        f"--fp32=1",
     ]
 
     print("Comando de treinamento:")

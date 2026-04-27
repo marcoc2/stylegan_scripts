@@ -31,7 +31,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Treina StyleGAN2-ADA")
     parser.add_argument("--data", required=True, help="Caminho para o .zip do dataset")
     parser.add_argument("--outdir", default=str(PROJECT_ROOT / "training" / "runs_sg2"), help="Pasta de saída")
-    parser.add_argument("--resume", default="ffhq512", help="Checkpoint inicial: ex: 'ffhq512', 'metfaces' ou path")
+    parser.add_argument("--resume", default="metfaces", help="Checkpoint inicial: usar checkpoints nativos PyTorch ADA ('metfaces', 'afhqcat', 'afhqdog', 'afhqwild', 'brecahad') — NÃO usar 'ffhq512' (TF, causa cores erradas)")
     parser.add_argument("--gpus", type=int, default=DEFAULTS["gpus"])
     parser.add_argument("--batch", type=int, default=DEFAULTS["batch"])
     parser.add_argument("--aug", default=DEFAULTS["aug"], choices=["noaug", "ada", "fixed"])
@@ -57,6 +57,7 @@ if __name__ == "__main__":
         f"--kimg={args.kimg}",
         f"--metrics={args.metrics}",
         f"--workers=1",
+        f"--fp32=1",
     ]
 
     print("Comando de treinamento SG2:")
