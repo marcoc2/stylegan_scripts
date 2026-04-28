@@ -18,7 +18,7 @@ DEFAULTS = {
     "batch_gpu": 4,
     "gamma": 8.2,
     "mirror": 1,
-    "snap": 10,
+    "snap": 1,
     "kimg": 15000,
 }
 
@@ -47,12 +47,17 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=DEFAULTS["batch"])
     parser.add_argument("--batch-gpu", type=int, default=DEFAULTS["batch_gpu"])
     parser.add_argument("--gamma", type=float, default=DEFAULTS["gamma"])
+    parser.add_argument("--cbase", type=int, default=32768, help="Capacity multiplier (use 16384 for 256x256 models)")
     parser.add_argument("--kimg", type=int, default=DEFAULTS["kimg"])
     parser.add_argument("--snap", type=int, default=DEFAULTS["snap"])
     parser.add_argument("--metrics", default="none")
+    parser.add_argument("--workers", type=int, default=1, help="DataLoader worker processes (increase for performance)")
+    parser.add_argument("--fp32", action="store_true", help="Disable mixed-precision (slower, but prevents NaNs)")
     args = parser.parse_args()
 
     resume = PRETRAINED.get(args.resume, args.resume)
+    if not str(resume).startswith("http"):
+        resume = str(Path(resume).resolve())
 
     launcher = Path(__file__).parent / "_train_launcher.py"
     cmd = [
@@ -66,14 +71,16 @@ if __name__ == "__main__":
         f"--batch={args.batch}",
         f"--batch-gpu={args.batch_gpu}",
         f"--gamma={args.gamma}",
+        f"--cbase={args.cbase}",
         f"--mirror={DEFAULTS['mirror']}",
         f"--resume={resume}",
         f"--snap={args.snap}",
         f"--kimg={args.kimg}",
         f"--metrics={args.metrics}",
-        f"--workers=1",
-        f"--fp32=1",
+        f"--workers={args.workers}",
     ]
+    if args.fp32:
+        cmd.append("--fp32=1")
 
     print("Comando de treinamento:")
     print(" ".join(cmd))

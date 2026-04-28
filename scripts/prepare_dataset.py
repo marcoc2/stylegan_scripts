@@ -21,6 +21,9 @@ def center_crop_square(img: Image.Image) -> Image.Image:
 
 
 def prepare(input_dir: Path, output_dir: Path, size: int, min_size: int):
+    if output_dir.exists():
+        print(f"Limpando pasta temporária: {output_dir}")
+        shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     files = [f for f in input_dir.rglob("*") if f.suffix.lower() in VALID_EXTS]
     if not files:
