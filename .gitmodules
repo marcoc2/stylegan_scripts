@@ -1,0 +1,6 @@
+[submodule "stylegan3"]
+	path = stylegan3
+	url = https://github.com/marcoc2/stylegan3.git
+[submodule "stylegan2-ada-pytorch"]
+	path = stylegan2-ada-pytorch
+	url = https://github.com/marcoc2/stylegan2-ada-pytorch.git
